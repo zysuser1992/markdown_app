@@ -2,6 +2,15 @@
 
 轻量级原生 Markdown 阅读/编辑器：AppKit 外壳 + WKWebView 渲染，完全离线运行。
 
+## 下载安装（推荐）
+
+1. 到 [Releases](https://github.com/zysuser1992/markdown_app/releases) 下载最新 `MarkdownReader-x.y.z.dmg`
+2. 双击打开 DMG，把 **Markdown Reader** 拖入 **Applications** 文件夹
+3. 首次打开若提示「无法验证开发者」：在应用图标上 **右键 → 打开**（开源 ad-hoc 签名，未做 Apple 公证）
+
+系统要求：macOS 12+，Intel 与 Apple Silicon 通用。
+推送 `v*` tag 后 GitHub Actions 会自动构建 DMG 并发布到 Releases。
+
 ## 功能
 
 - **左侧文件列表**：添加本地 `.md/.markdown/.txt` 文件或**整个文件夹**（树形展开子目录与文档），支持拖拽入列表、右键刷新/移除/在 Finder 中显示；列表持久化，重启保留
@@ -25,7 +34,8 @@
 ## 重新构建安装
 
 ```bash
-./build.sh
+./build.sh        # 编译并安装到 /Applications
+./package.sh      # 只构建并生成 DMG 安装包（build/MarkdownReader-<版本>.dmg）
 ```
 
 要求：macOS 12+，Xcode Command Line Tools（`swiftc`）。
@@ -39,6 +49,8 @@ Tools/makeicon.swift     应用图标生成脚本
 Tools/selftest.swift     进程内自检（渲染/桥接验证）
 examples/测试文档.md      功能测试样例
 build.sh                 编译 → 打包 .app → 签名 → 安装到 /Applications
+package.sh               构建可分发 DMG（含 Applications 快捷方式）
+.github/workflows/       推 v* tag 自动构建 DMG 并发布 Release
 ```
 
 数据目录：`~/Library/Application Support/MarkdownReader/`（文件列表、页面缓存）。

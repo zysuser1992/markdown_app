@@ -11,10 +11,15 @@ echo "==> 清理构建目录"
 rm -rf "$BUILD"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-echo "==> 编译 Swift 源码"
-swiftc -O Sources/*.swift \
-    -o "$APP/Contents/MacOS/MarkdownReader" \
+echo "==> 编译 Swift 源码（arm64 + x86_64 通用二进制）"
+swiftc -O -target arm64-apple-macos12.0 Sources/*.swift \
+    -o "$BUILD/bin-arm64" \
     -framework AppKit -framework WebKit
+swiftc -O -target x86_64-apple-macos12.0 Sources/*.swift \
+    -o "$BUILD/bin-x86_64" \
+    -framework AppKit -framework WebKit
+lipo -create -output "$APP/Contents/MacOS/MarkdownReader" \
+    "$BUILD/bin-arm64" "$BUILD/bin-x86_64"
 
 echo "==> 复制资源"
 cp Info.plist "$APP/Contents/Info.plist"
@@ -36,17 +41,21 @@ iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 echo "==> Ad-hoc 签名"
 codesign --force --sign - "$APP"
 
-echo "==> 安装到 /Applications"
-if [ -d "/Applications/$APP_NAME.app" ]; then
-    osascript -e "tell application \"$APP_NAME\" to quit" 2>/dev/null || true
-    sleep 1
-    rm -rf "/Applications/$APP_NAME.app"
+if [ "${INSTALL:-1}" = "1" ]; then
+    echo "==> 安装到 /Applications"
+    if [ -d "/Applications/$APP_NAME.app" ]; then
+        osascript -e "tell application \"$APP_NAME\" to quit" 2>/dev/null || true
+        sleep 1
+        rm -rf "/Applications/$APP_NAME.app"
+    fi
+    cp -R "$APP" "/Applications/"
+    touch "/Applications/$APP_NAME.app"
+
+    # 刷新 LaunchServices 注册（文件关联）
+    /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
+        -f "/Applications/$APP_NAME.app" 2>/dev/null || true
+
+    echo "==> 完成：/Applications/$APP_NAME.app"
+else
+    echo "==> 完成：${APP}（未安装）"
 fi
-cp -R "$APP" "/Applications/"
-touch "/Applications/$APP_NAME.app"
-
-# 刷新 LaunchServices 注册（文件关联）
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
-    -f "/Applications/$APP_NAME.app" 2>/dev/null || true
-
-echo "==> 完成：/Applications/$APP_NAME.app"
