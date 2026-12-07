@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@@APP_CSS@@</style>
+</head>
+<body data-mode="split">
+<div id="toolbar">
+  <button id="sidebarbtn" title="显示侧边栏 (⌃⌘S)"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <div id="docname" title="">未打开文件</div>
+  <div id="searchbox">
+    <input id="searchinput" type="text" placeholder="搜索当前文件 (⌘F)">
+    <span id="searchcount"></span>
+    <button id="searchprev" title="上一个匹配 (⇧Enter)">↑</button>
+    <button id="searchnext" title="下一个匹配 (Enter)">↓</button>
+  </div>
+  <button id="tocbtn" title="目录 (⌘T)">☰ 目录</button>
+  <div id="modes">
+    <button data-mode="read" title="阅读模式 (⌘1)">阅读</button>
+    <button data-mode="split" title="分屏模式 (⌘2)">分屏</button>
+    <button data-mode="edit" title="编辑模式 (⌘3)">编辑</button>
+  </div>
+  <div id="status"></div>
+</div>
+<div id="main">
+  <div id="tocpane">
+    <div id="toc-title">目录</div>
+    <div id="toc"></div>
+  </div>
+  <div id="tocdivider" title="拖动调整目录栏宽度"></div>
+  <div id="content">
+    <div id="editpane">
+      <div id="gutter"><div id="gutter-inner"></div></div>
+      <textarea id="editor" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="在此输入 Markdown…"></textarea>
+    </div>
+    <div id="divider"></div>
+    <div id="previewpane"><div id="preview" class="markdown-body"></div></div>
+  </div>
+</div>
+<div id="empty">
+  <div class="empty-mark">M↓</div>
+  <div class="empty-title">Markdown 阅读器</div>
+  <div class="empty-hint">点击左下角「添加」，或将 .md 文件 / 文件夹拖入左侧列表<br>⌘O 添加 · ⌘S 保存 · ⌘1/2/3 切换模式 · ⌘T 目录 · ⌃⌘S 隐藏侧边栏</div>
+</div>
+<script>@@MARKED_JS@@</script>
+<script>@@HLJS_JS@@</script>
+<script>@@APP_JS@@</script>
+</body>
+</html>
