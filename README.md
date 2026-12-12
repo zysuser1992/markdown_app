@@ -44,8 +44,7 @@
 
 ```
 Sources/                 Swift 源码（窗口、侧边栏、WebView 桥接、持久化）
-Resources/               前端页面与离线 JS 库（marked / highlight.js）
-Tools/makeicon.swift     应用图标生成脚本
+Resources/               前端页面、离线 JS 库（marked / highlight.js）与应用图标
 Tools/selftest.swift     进程内自检（渲染/桥接验证）
 examples/测试文档.md      功能测试样例
 build.sh                 编译 → 打包 .app → 签名 → 安装到 /Applications

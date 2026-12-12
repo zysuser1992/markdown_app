@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">A5 · Prism Light — Bright macOS App Icon</title>
+  <defs>
+    <linearGradient id="bg5" x1="128" y1="25" x2="128" y2="231" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F6FC"/>
+    </linearGradient>
+    <linearGradient id="left5" x1="24" y1="40" x2="119" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="right5" x1="137" y1="40" x2="232" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="leftWing5" x1="68" y1="50" x2="119" y2="161" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="rightWing5" x1="188" y1="50" x2="137" y2="161" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <filter id="tileShadow5" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.13"/>
+    </filter>
+    <filter id="markShadow5" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3B82F6" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- macOS Squircle Tile -->
+  <path d="M 85.00 25.00 H 171.00 C 214.50 25.00 231.00 41.50 231.00 85.00 V 171.00 C 231.00 214.50 214.50 231.00 171.00 231.00 H 85.00 C 41.50 231.00 25.00 214.50 25.00 171.00 V 85.00 C 25.00 41.50 41.50 25.00 85.00 25.00 Z" fill="url(#bg5)" filter="url(#tileShadow5)"/>
+  <path d="M 85.40 26.00 H 170.60 C 213.70 26.00 230.00 42.30 230.00 85.40 V 170.60 C 230.00 213.70 213.70 230.00 170.60 230.00 H 85.40 C 42.30 230.00 26.00 213.70 26.00 170.60 V 85.40 C 26.00 42.30 42.30 26.00 85.40 26.00 Z" fill="none" stroke="#D5E0F0" stroke-opacity="0.70" stroke-width="1.2"/>
+  <!-- Luminous Prism Folded Folio M -->
+  <g transform="translate(44.80 45.80) scale(0.6500)" filter="url(#markShadow5)">
+    <path d="M 68 50 L 119 101 V 161 L 68 110 Z" fill="url(#leftWing5)"/>
+    <path d="M 188 50 L 137 101 V 161 L 188 110 Z" fill="url(#rightWing5)"/>
+    <path d="M 24 40 H 58 L 68 50 V 216 H 24 Z" fill="url(#left5)"/>
+    <path d="M 232 40 H 198 L 188 50 V 216 H 232 Z" fill="url(#right5)"/>
+  </g>
+</svg>
